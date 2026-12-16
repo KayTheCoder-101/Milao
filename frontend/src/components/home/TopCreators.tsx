@@ -38,7 +38,7 @@ export function TopCreators() {
 
       <div ref={rail} className="-mx-6 flex snap-x snap-mandatory gap-[18px] overflow-x-auto scroll-px-6 px-6 pt-1.5 pb-[18px] [scrollbar-width:none]">
         {list.map((t) => (
-          <Link key={t.handle} href="/creators" className="lift flex w-[290px] flex-none snap-start flex-col overflow-hidden rounded-[26px] border border-line bg-white">
+          <Link key={t.handle} href={`/creators/${t.handle}`} className="lift flex w-[290px] flex-none snap-start flex-col overflow-hidden rounded-[26px] border border-line bg-white">
             <div className={`relative flex h-[250px] items-center justify-center overflow-hidden ${t.color}`}>
               <span className="absolute -right-10 -bottom-12 size-[190px] rounded-full border-[28px] border-white/15" />
               <span className="display text-[84px] text-white">{t.ini}</span>

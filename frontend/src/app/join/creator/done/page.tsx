@@ -6,10 +6,17 @@ import { CheckIcon } from "@/components/icons";
 import { FEES, SITE } from "@/lib/config";
 import { compact, rs } from "@/lib/pricing";
 import { CREATOR_STEPS, initials, useCreatorDraft } from "../draft";
+import { useEffect } from "react";
+import { registerAndSignIn } from "@/lib/session";
 
 export default function CreatorDoneStep() {
   const { draft } = useCreatorDraft();
   const first = draft.name.trim().split(/\s+/)[0] || "there";
+
+  // Signing up signs you in. TODO (backend): the session comes from Supabase Auth.
+  useEffect(() => {
+    if (draft.instagram) registerAndSignIn({ role: "creator", name: draft.name.trim() || draft.instagram, handle: draft.instagram, phone: draft.whatsapp });
+  }, [draft.instagram, draft.name, draft.whatsapp]);
   const checks = [
     { done: true, title: "Profile created", sub: "Name, Instagram, categories", status: "Done" },
     { done: true, title: "Instagram message sent", sub: `From @${draft.instagram || "you"} to @${SITE.instagram}`, status: "Sent" },
@@ -38,8 +45,8 @@ export default function CreatorDoneStep() {
           </ul>
           <div className="rounded-2xl bg-cream px-4 py-3 text-sm text-muted-2">Usually done within a few hours. We&apos;ll message you on WhatsApp when you&apos;re live.</div>
           <div className="flex flex-wrap gap-3">
-            <BigButton href="/brands" className="flex-[1_1_220px]">Browse brands →</BigButton>
-            <Link href="/orders" className="flex h-[58px] flex-[1_1_160px] items-center justify-center rounded-2xl border border-ink font-extrabold">My orders</Link>
+            <BigButton href="/orders" className="flex-[1_1_220px]">Go to my dashboard →</BigButton>
+            <Link href="/brands" className="flex h-[58px] flex-[1_1_160px] items-center justify-center rounded-2xl border border-ink font-extrabold">Browse brands</Link>
           </div>
         </div>
 

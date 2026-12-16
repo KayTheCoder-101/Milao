@@ -2,7 +2,6 @@
 // Before launch: replace with real data from the database, or hide these
 // sections. Don't go live with made-up numbers, reviews or creators.
 
-export const HERO_STATS = "1,240 verified creators · 86 brands · 312 collabs done";
 
 export const HERO_WORDS = ["creators.", "food bloggers.", "stylists.", "tech reviewers.", "moms who post."];
 

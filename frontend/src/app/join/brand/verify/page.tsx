@@ -7,6 +7,7 @@ import { CheckIcon, InstagramIcon, LogoMark } from "@/components/icons";
 import { instagramDmLink, SITE } from "@/lib/config";
 import { makeVerifyCode, submitBrandSignup } from "@/lib/api";
 import { BRAND_STEPS, useBrandDraft } from "../draft";
+import { registerAndSignIn } from "@/lib/session";
 
 export default function BrandVerifyStep() {
   const { draft, update } = useBrandDraft();
@@ -37,6 +38,7 @@ export default function BrandVerifyStep() {
   const finish = async () => {
     setSaving(true);
     const res = await submitBrandSignup({ ...draft });
+    registerAndSignIn({ role: "brand", name: draft.brandName.trim(), handle: draft.instagram, phone: draft.whatsapp });
     setFounding(res.foundingNumber);
     setSaving(false);
   };
@@ -56,6 +58,7 @@ export default function BrandVerifyStep() {
               <span className="rounded-full bg-gold px-3 py-1.5 text-ink">Founding Brand</span>
             </div>
             <BigButton href="/creators">Shop creators →</BigButton>
+            <Link href="/dashboard" className="text-sm font-bold text-muted">Go to my dashboard</Link>
           </div>
         ) : (
           <div className="flex flex-col gap-5 rounded-[28px] bg-ink p-6 text-white sm:p-8">

@@ -15,19 +15,19 @@ npm run lint
 
 ## What's built
 
-| Page | Route | Status |
-|---|---|---|
-| Home | `/` | Done |
-| Sign in (WhatsApp code) | `/login` | Done, fake code check |
-| Creator signup 1 · Profile | `/join/creator` | Done |
-| Creator signup 2 · Numbers, price, Instagram DM | `/join/creator/verify` | Done, sample follower numbers |
-| Creator signup 3 · Contact & Rs 50 fee | `/join/creator/pay` | Done, upload not saved yet |
-| Creator signup 4 · Done | `/join/creator/done` | Done |
-| Brand signup 1 · Details | `/join/brand` | Done |
-| Brand signup 2 · Verify | `/join/brand/verify` | Done |
-| Creators store, brands list, orders, dashboard, help, terms | `/creators` etc. | "Coming next" placeholders |
+Everything below works end to end in the browser. Data is saved in the browser (localStorage) until the backend is connected, so both sides can be tested on one computer: place an order as a brand, sign out, sign in as a creator, and it's there.
 
-Signup answers are kept while moving between steps (and survive a refresh) in `sessionStorage`.
+**Public:** home (`/`), sign in (`/login`, `/login?as=creator`, `/login?as=brand`), help (`/help`), terms (`/terms`).
+Testing mode: any 6-digit code signs you in. Unknown numbers get the demo account (creator: Zara Glows, brand: Noor Threads).
+
+**Creator signup:** `/join/creator` → `/verify` → `/pay` → `/done` (signs you in).
+**Brand signup:** `/join/brand` → `/verify` (signs you in).
+
+**Brand side:** shop creators (`/creators`), creator profile (`/creators/[handle]`), cart (`/cart`), brief (`/brief`), checkout (`/checkout`), order placed (`/checkout/done/[code]`), dashboard (`/dashboard`), order tracker (`/dashboard/orders/[code]`: add tracking, see each creator's progress, rate).
+
+**Creator side:** brands (`/brands`, pitch up to 5 a day), brand page (`/brands/[handle]`), my orders (`/orders`: accept/decline), order (`/orders/[code]`: received, 7-day countdown, submit reel link, payout), edit profile (`/profile`), notifications (`/notifications`).
+
+Buttons marked **"Demo: …"** stand in for the Milao admin team (confirm payment, verify reel) until the admin panel is built.
 
 ## Where things live
 
@@ -41,7 +41,9 @@ src/
   lib/
     config.ts          fees, rules, Instagram handle, wallet numbers  ← business rules
     pricing.ts         follower tiers and price options
-    api.ts             EVERY backend call (all fake right now)        ← backend starts here
+    api.ts             backend calls for signup, creators, brands     ← backend starts here
+    orders.ts          orders, briefs, requests (saved in browser)    ← and here
+    session.ts         who is signed in (saved in browser)            ← and here
     demo-data.ts       sample creators/brands/reviews for the home page
 ```
 

@@ -3,6 +3,9 @@
 // so the screens work end to end. Backend: swap each body for a Supabase call
 // (or a /api route) and keep the same input and output shapes.
 
+import { SAMPLE_CREATORS, type Creator } from "./creators";
+import { SAMPLE_BRANDS, type Brand } from "./brands";
+
 const wait = (ms = 500) => new Promise((r) => setTimeout(r, ms));
 
 export type Role = "creator" | "brand";
@@ -78,4 +81,30 @@ export async function submitCreatorSignup(data: CreatorSignup) {
 export async function submitBrandSignup(data: BrandSignup) {
   await wait(800);
   return { ok: true as const, id: `brand_${data.instagram}`, foundingNumber: 7 };
+}
+
+// ───────────── Creators store ─────────────
+
+
+/** All live creators a brand can shop. TODO: select from Supabase where status = 'live'. */
+export async function listCreators(): Promise<Creator[]> {
+  return SAMPLE_CREATORS;
+}
+
+/** One creator by Instagram handle, or null. TODO: select from Supabase. */
+export async function getCreator(handle: string): Promise<Creator | null> {
+  return SAMPLE_CREATORS.find((c) => c.handle === handle.toLowerCase()) ?? null;
+}
+
+// ───────────── Brands (creator side) ─────────────
+
+
+/** Verified brands creators can browse. TODO: select from Supabase where status = 'live'. */
+export async function listBrands(): Promise<Brand[]> {
+  return SAMPLE_BRANDS;
+}
+
+/** One brand by Instagram handle. TODO: select from Supabase. */
+export async function getBrand(handle: string): Promise<Brand | null> {
+  return SAMPLE_BRANDS.find((b) => b.handle === decodeURIComponent(handle).toLowerCase()) ?? null;
 }

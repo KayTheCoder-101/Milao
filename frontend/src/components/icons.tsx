@@ -56,3 +56,31 @@ export const RefreshIcon = ({ className = "size-5" }: P) => (
 export const FbBadge = ({ className = "" }: P) => (
   <span className={`text-[13px] font-extrabold tracking-wide ${className}`}>FB</span>
 );
+
+export const CartIcon = ({ className = "size-5" }: P) => (
+  <svg viewBox="0 0 24 24" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} {...base}><path d="M6 6h15l-1.5 9h-12z" /><path d="M6 6 5 3H2" /><circle cx="9" cy="20" r="1.5" /><circle cx="18" cy="20" r="1.5" /></svg>
+);
+
+export const SearchIcon = ({ className = "size-[18px]" }: P) => (
+  <svg viewBox="0 0 24 24" strokeWidth="2" className={className} {...base}><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+);
+
+export const TrashIcon = ({ className = "size-[18px]" }: P) => (
+  <svg viewBox="0 0 24 24" strokeWidth="2" strokeLinecap="round" className={className} {...base}><path d="M4 7h16" /><path d="M9 7V4h6v3" /><path d="m6 7 1 13h10l1-13" /></svg>
+);
+
+export const ShieldIcon = ({ className = "size-[22px]" }: P) => (
+  <svg viewBox="0 0 24 24" strokeWidth="2" strokeLinejoin="round" className={className} {...base}><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z" /><path d="m9 12 2 2 4-4" /></svg>
+);
+
+export const TruckIcon = ({ className = "size-[18px]" }: P) => (
+  <svg viewBox="0 0 24 24" strokeWidth="2.2" strokeLinecap="round" className={className} {...base}><path d="M3 7h11v9H3z" /><path d="M14 10h4l3 3v3h-7" /><circle cx="7" cy="18" r="2" /><circle cx="17" cy="18" r="2" /></svg>
+);
+
+export const PlayIcon = ({ className = "size-3.5" }: P) => (
+  <svg viewBox="0 0 24 24" className={className} fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z" /></svg>
+);
+
+export const FilterIcon = ({ className = "size-[18px]" }: P) => (
+  <svg viewBox="0 0 24 24" strokeWidth="2" strokeLinecap="round" className={className} {...base}><path d="M4 6h16M7 12h10M10 18h4" /></svg>
+);
